@@ -8,30 +8,24 @@ import { Container } from '@/components/container'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
-
 interface PropsParams {
-  params: {
-    id: string
-  }
+  params: Promise<{ id: string }>
 }
 
 async function getData(id: string) {
-  try {
-    const response = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=game&id=${id}`, { cache: 'no-store' })
+  const response = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=game&id=${id}`, { cache: 'no-store' })
 
-    if (!response.ok) {
-      return null
-    }
-
-    const data: GameProps = await response.json()
-    return data
-  } catch {
+  if (!response.ok) {
     return null
   }
+
+  const data: GameProps = await response.json()
+  return data
 }
 
 export default async function Game({ params }: PropsParams) {
-  const data = await getData(params.id)
+  const { id } = await params
+  const data = await getData(id)
 
   if (!data) {
     redirect('/')
