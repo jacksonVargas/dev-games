@@ -15,6 +15,10 @@ async function getDalyGame() {
       `${process.env.NEXT_API_URL}/next-api/?api=game_day`, { next: { revalidate: 320 } }
     )
 
+    if(!res.ok) {
+      throw new Error('Falha ao buscar os jogos do dia')
+    }
+
     return res.json()
   } catch(error) {
     throw new Error('Falha na requisição')
@@ -25,6 +29,11 @@ async function getDalyGame() {
 async function getGameData() {
   try {
     const res = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=games`, { next: { revalidate: 320 } })
+
+    if(!res.ok) {
+      return []
+    }
+
     return res.json()
   } catch(error) {
     throw new Error('Falha na requisição')
