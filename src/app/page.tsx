@@ -39,7 +39,13 @@ export default async function Home() {
       <main className='grid gap-5 py-5'>
         <Link href={`/game/${dailyGame.id}`}>
           <Card className='relative w-full h-100 border rounded bg-black transition-all duration-300 hover:scale-102'>
-            <Image src={dailyGame.image_url} alt={dailyGame.title} fill priority className='object-cover rounded w-full h-full opacity-50' />
+            <Image
+              src={dailyGame.image_url}
+              alt={dailyGame.title}
+              fill
+              priority
+              className='object-cover rounded w-full h-full opacity-50'
+            />
 
             <div className='absolute bottom-5 left-5'>
               <p className='text-xl font-semibold text-shadow-md'>{dailyGame.title}</p>
@@ -56,7 +62,13 @@ export default async function Home() {
             <Card key={game.id} className='pt-0 overflow-hidden'>
               <Link href={`/game/${game.id}`}>
                 <div className='relative w-full h-50 transition-all duration-300 hover:scale-105'>
-                  <Image src={game.image_url} alt={game.title} fill sizes='(max-width: 768px), 100vw, 33vw' className='object-cover rounded-t-xl' />
+                  <Image
+                    src={game.image_url}
+                    alt={game.title}
+                    fill
+                    sizes='(max-width: 768px), 100vw, 33vw'
+                    className='object-cover rounded-t-xl'
+                  />
                 </div>
               </Link>
 
