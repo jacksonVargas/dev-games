@@ -8,51 +8,41 @@ import { GameProps } from '@/types/game'
 import { Card } from '@/components/ui/card'
 import { InputSearch } from '@/components/input-search'
 
-// Buscando os jogos na API
-async function getDalyGame() {
-  try {
-    const res = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=game_day`, { next: { revalidate: 320 } })
+// Buscando o jogo do dia
+async function getDailyGame() {
+  const res = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=game_day`, { next: { revalidate: 320 } })
 
-    if (!res.ok) {
-      throw new Error('Falha ao buscar os jogos do dia')
-    }
-
-    return res.json()
-  } catch (error) {
-    throw new Error('Falha na requisição')
+  if (!res.ok) {
+    throw new Error(`Falha na API: ${res.status}`)
   }
+
+  return res.json()
 }
 
 // Buscando todos os jogos
 async function getGameData() {
-  try {
-    const res = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=games`, { next: { revalidate: 320 } })
+  const res = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=games`, { next: { revalidate: 320 } })
 
-    if (!res.ok) {
-      return []
-    }
-
-    return res.json()
-  } catch (error) {
-    throw new Error('Falha na requisição')
+  if (!res.ok) {
+    return []
   }
+
+  return res.json()
 }
 
 export default async function Home() {
-  const dalyGame: GameProps = await getDalyGame()
+  const dailyGame: GameProps = await getDailyGame()
   const games: GameProps[] = await getGameData()
-
-  console.log(dalyGame)
 
   return (
     <Container>
       <main className='grid gap-5 py-5'>
-        <Link href={`/game/${dalyGame.id}`}>
+        <Link href={`/game/${dailyGame.id}`}>
           <Card className='relative w-full h-100 border rounded bg-black transition-all duration-300 hover:scale-102'>
-            <Image src={dalyGame.image_url} alt={dalyGame.title} fill priority className='object-cover rounded w-full h-full opacity-50' />
+            <Image src={dailyGame.image_url} alt={dailyGame.title} fill priority className='object-cover rounded w-full h-full opacity-50' />
 
             <div className='absolute bottom-5 left-5'>
-              <p className='text-xl font-semibold text-shadow-md'>{dalyGame.title}</p>
+              <p className='text-xl font-semibold text-shadow-md'>{dailyGame.title}</p>
             </div>
           </Card>
         </Link>
