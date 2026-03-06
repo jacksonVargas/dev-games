@@ -2,6 +2,7 @@
 import Image from 'next/image'
 import { redirect } from 'next/navigation'
 import { GameProps } from '@/types/game'
+import { Metadata } from 'next'
 
 // Componentes
 import { Container } from '@/components/container'
@@ -10,6 +11,30 @@ import { Badge } from '@/components/ui/badge'
 
 interface PropsParams {
   params: Promise<{ id: string }>
+}
+
+// Gerando metadata dinâmico
+export async function generateMetadata({ params }: PropsParams): Promise<Metadata> {
+  const { id } = await params
+  const data: GameProps = await getData(id)
+
+  if(!data) {
+    return {
+      title: 'DevGames'
+    }
+  }
+
+  const description = data.description.length > 160 ? data.description.slice(0, 157) + '...' : data.description
+
+  return {
+    title: data.title,
+    description,
+    openGraph: {
+      title: data.title,
+      description,
+      images: [data.image_url],
+    },
+  }
 }
 
 async function getData(id: string) {
@@ -34,7 +59,14 @@ export default async function Game({ params }: PropsParams) {
     <Container>
       <main className='py-5 grid gap-5'>
         <Card className='relative w-full h-100 border rounded bg-black'>
-          <Image src={data.image_url} alt={data.title} fill priority className='object-cover rounded w-full h-full opacity-50' />
+          <Image
+            src={data.image_url}
+            alt={data.title}
+            fill
+            priority
+            sizes='(max-width: 768px), 100vw, 33vw'
+            className='object-cover rounded w-full h-full opacity-50'
+          />
 
           <div className='absolute bottom-5 left-5'>
             <p className='text-xl font-semibold text-shadow-md'>{data.title}</p>

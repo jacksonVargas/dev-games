@@ -56,7 +56,7 @@ export default async function Home() {
             <Card key={game.id} className='pt-0 overflow-hidden'>
               <Link href={`/game/${game.id}`}>
                 <div className='relative w-full h-50 transition-all duration-300 hover:scale-105'>
-                  <Image src={game.image_url} alt={game.title} fill className='object-cover rounded-t-xl' />
+                  <Image src={game.image_url} alt={game.title} fill sizes='(max-width: 768px), 100vw, 33vw' className='object-cover rounded-t-xl' />
                 </div>
               </Link>
 
