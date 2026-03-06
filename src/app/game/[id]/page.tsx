@@ -13,19 +13,18 @@ interface PropsParams {
 }
 
 async function getData(id: string) {
-  const response = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=game&id=${id}`, { cache: 'no-store' })
+  const res = await fetch(`${process.env.NEXT_API_URL}/next-api/?api=game&id=${id}`, { cache: 'no-store' })
 
-  if (!response.ok) {
-    return null
+  if (!res.ok) {
+    throw new Error(`Falha ao buscar as informações do jogo: ${res.status}`)
   }
 
-  const data: GameProps = await response.json()
-  return data
+  return res.json()
 }
 
 export default async function Game({ params }: PropsParams) {
   const { id } = await params
-  const data = await getData(id)
+  const data: GameProps = await getData(id)
 
   if (!data) {
     redirect('/')
