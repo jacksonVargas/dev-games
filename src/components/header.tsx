@@ -14,9 +14,6 @@ export function Header() {
             <Link href='/' className='md:text-sm hover:text-red-500'>
               Jogos
             </Link>
-            <Link href='/profile' className='md:text-sm hover:text-red-500'>
-              Perfil
-            </Link>
           </ul>
         </nav>
       </header>
